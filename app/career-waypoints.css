@@ -1,0 +1,10 @@
+/* Keep station centers independent of the cards’ entrance animation. */
+.career-route .career-stations{position:absolute;inset:0;z-index:2;pointer-events:none}
+.career-route .career-stations i{position:absolute;left:50%;width:18px;height:18px;transform:translate(-50%,-50%);border:3px solid var(--plum);border-radius:50%;background:var(--cream);box-shadow:0 0 0 6px rgba(215,165,173,.2)}
+.career-route .career-stage::before{content:none}
+.career-route .career-stage>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,19rem);gap:7px}
+.career-route .career-stage i{padding:6px 8px;text-align:center}
+.career-route .career-stage{min-width:0}
+@media(max-width:760px){
+  .career-route .career-stations i{left:15.5px;width:14px;height:14px}
+}

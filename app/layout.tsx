@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./portfolio-interview.css";
+import "./career-waypoints.css";
 import BackToTop from "./back-to-top";
 
 export const metadata: Metadata = {
