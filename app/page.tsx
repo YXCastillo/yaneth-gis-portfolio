@@ -1,6 +1,8 @@
 "use client";
+import EmailCopy from "./email-copy";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 const availableLibraryWork = [
+  { n:"09", title:"Making municipal Web GIS more maintainable through automation", type:"Municipal Web GIS · Case study", tone:"teal", href:"/case-studies/municipal-web-gis-automation", image:"/work-library/municipal-automation.svg", detail:"A preview-first Python workflow for maintaining internal and public web map configurations with backups, review and validation." },
   { n:"01", title:"Finding what can physically work", type:"Civil · Workflow", tone:"rose", href:"/workflows/site-feasibility", image:"/work-library/site-feasibility-rich.webp", detail:"Reading terrain, drainage, utilities, easements, and constraints together to understand what a site can actually support." },
   { n:"04", title:"Designing a map people can understand", type:"Public · Workflow", tone:"teal", href:"/workflows/public-facing-web-gis", image:"/work-library/public-web-gis-rich.webp", detail:"Translating technical GIS into a public-facing map with useful hierarchy, clear interactions, and information people can actually use." },
   { n:"05", title:"Turning 133 layers into one navigable system", type:"Custom Web GIS · Case study", tone:"sand", href:"/case-studies/custom-web-gis", image:"/case-study/dcol/dcol-overview-sanitized.webp", detail:"Adapting a configuration-driven viewer to organize 133 layers, two map styles, nested controls, and a public-facing legend without flattening the data." },
@@ -78,6 +80,6 @@ export default function Home(){
       <div className="career-handoff" aria-hidden="true"><i className="career-handoff-line"/><span className="career-handoff-arrow">↓</span></div>
     </section>
     <section id="work" className="work" ref={workRef}><div className="work-head"><h2 className="work-story-title"><span>Along the way,</span><span>I’ve helped untangle</span><span>a few problems.</span></h2></div><div className="project-grid">{availableLibraryWork.map(p=><a className={`project ${p.tone}`} href={p.href} key={p.n}><div className="map-art" aria-hidden="true"><img src={p.image} alt="" loading="lazy" decoding="async"/></div><div className="project-title"><span>{p.n}</span><h3>{p.title}</h3><p>{p.type}</p></div><div className="project-reveal"><p>{p.detail}</p><span>View in the Work Library ↗</span></div></a>)}</div><div className="work-library-cta"><p>More work lives beyond the highlights.</p><a href="/workflows">Explore the Work Library <span>↗</span></a></div></section>
-    <footer id="contact"><p>Have a spatial question<br/>worth following?</p><a href="mailto:yxcastillo@gmail.com">Let’s map it out ↗</a><div><span>Yaneth Castillo, GISP</span><span>© 2026</span></div></footer>
+    <footer id="contact"><p>Have a spatial question<br/>worth following?</p><EmailCopy/><div><span>Yaneth Castillo, GISP</span><span>© 2026</span></div></footer>
   </main>
 }
