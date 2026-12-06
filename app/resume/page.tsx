@@ -18,7 +18,7 @@ const roles = [
       "Made 133 layers navigable in a public Web GIS viewer by adapting its JSON configuration to group related layers and control legends and visibility across aerial and street basemaps.",
       "Reduced manual reprojection and schema cleanup by building an ArcGIS Pro tool that converts utility DWG drawings into standardized geodatabase feature datasets across three coordinate systems.",
       "Built a Python workflow that backs up the configurations of two live municipal web maps and applies only updates that match the reviewed preview.",
-      "Georeferenced 300+ scanned utility plan sheets so field crews supervising construction could find the relevant drawings by infrastructure location.",
+      "Built a searchable footprint layer from 300+ scanned utility plan sheets georeferenced by the team, so field crews could find the relevant drawings by location.",
     ],
   },
   {
