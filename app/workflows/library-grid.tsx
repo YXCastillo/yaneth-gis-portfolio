@@ -3,7 +3,7 @@ import {useState} from "react";
 import {workflows} from "./workflow-data";
 
 const caseStudies=[
-  {slug:"/case-studies/municipal-web-gis-automation",number:"09",lens:"Municipal Web GIS",title:"Making municipal Web GIS more maintainable through automation",question:"How do you update live web map configurations while preserving review and audience boundaries?",tools:["Python","ArcGIS REST API","JSON"],tone:"teal"},
+  {slug:"/case-studies/municipal-web-gis-automation",number:"09",lens:"Municipal Web GIS",title:"Automating Municipal Web GIS for Long-Term Maintainability",question:"How do you update live web map configurations while preserving review and audience boundaries?",tools:["Python","ArcGIS REST API","JSON"],tone:"teal"},
   {slug:"/case-studies/custom-web-gis",number:"05",lens:"Custom Web GIS",title:"Turning 133 layers into one navigable system",question:"How do you preserve a complex planning dataset while making it usable for a public audience?",tools:["JSON","Sanity","Layer architecture"],tone:"sand"},
   {slug:"/case-studies/municipal-cartography",number:"07",lens:"Municipal Cartography",title:"Making municipal complexity legible",question:"How do you hold overlapping jurisdictions, infrastructure, imagery, and local context in one readable exhibit?",tools:["ArcGIS Pro","Symbology","Visual hierarchy"],tone:"teal"}
 ];
