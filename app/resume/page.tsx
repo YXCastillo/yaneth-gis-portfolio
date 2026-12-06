@@ -1,5 +1,7 @@
 import EmailCopy from "../email-copy";
 import type { Metadata } from "next";
+import PreviewLink from "./preview-link";
+import "./resume-refinement.css";
 
 export const metadata: Metadata = {
   title: "Résumé | Yaneth Castillo, GISP",
@@ -15,7 +17,7 @@ const roles = [
       "Reconstructed a 224.109-acre service-area tract from 109 metes-and-bounds courses, matched the boundary survey acreage, and identified an approximately 0.65-acre discrepancy in a reference dataset.",
       "Made 133 layers navigable in a public Web GIS viewer by adapting its JSON configuration to group related layers and control legends and visibility across aerial and street basemaps.",
       "Reduced manual reprojection and schema cleanup by building an ArcGIS Pro tool that converts utility DWG drawings into standardized geodatabase feature datasets across three coordinate systems.",
-      "Made updates to two live municipal web maps reviewable before they went live. Built a Python workflow that backs up the original configurations and applies only changes that match the reviewed preview.",
+      "Built a Python workflow that backs up the configurations of two live municipal web maps and applies only updates that match the reviewed preview.",
     ],
   },
   {
@@ -74,7 +76,7 @@ export default function ResumePage() {
         <p>RÉSUMÉ · YANETH CASTILLO, GISP</p>
         <h1>The chronology<br/>behind the work.</h1>
         <div className="resume-hero-bottom">
-          <p>GIS Analyst turning complex spatial data, legal records, and configuration-driven Web GIS into reliable tools people actually use.</p>
+          <p>GIS Analyst turning complex spatial data and legal records into reliable tools people actually use.</p>
           <div className="resume-downloads">
             <a href="/resume/Yaneth-Castillo-GISP-Resume.pdf?v=enterprise-lab" download>Export PDF</a>
             <a href="/resume/Yaneth-Castillo-GISP-Resume.docx?v=enterprise-lab" download>Export DOCX</a>
@@ -96,7 +98,7 @@ export default function ResumePage() {
         <div className="resume-role-list">
           {roles.map((role, i) => <article className="resume-role" key={role.dates}>
             <div><span>{String(i + 1).padStart(2, "0")}</span><time>{i === 0 && <span aria-hidden="true" style={{display:"inline-block",width:6,height:6,marginRight:7,verticalAlign:"middle",borderRadius:"50%",background:"#15803d"}}/>}{role.dates}</time></div>
-            <div><h3>{role.title}</h3><p className="resume-company">{role.company}</p><ul>{role.points.map(point => <li key={point}>{point}</li>)}</ul></div>
+            <div><h3>{role.title}</h3><p className="resume-company">{role.company}</p><ul>{role.points.map((point,j) => <li key={point}>{i===0&&j===1?<PreviewLink href="/case-studies/custom-web-gis/" title="Turning 133 layers into one navigable system" tag="Web GIS & configuration" summary="Organized related layers across aerial and street basemaps." image="/case-study/dcol/dcol-overview-sanitized.webp">{point}</PreviewLink>:i===0&&j===3?<PreviewLink href="/case-studies/municipal-web-gis-automation/" title="Automating Municipal Web GIS for Long-Term Maintainability" tag="Python · Municipal Web GIS" summary="Backed up configurations and reviewed changes before applying them." image="/work-library/municipal-automation.svg">{point}</PreviewLink>:point}</li>)}</ul></div>
           </article>)}
         </div>
       </section>
@@ -111,9 +113,10 @@ export default function ResumePage() {
 
       <section className="resume-experience">
         <div className="resume-section-head"><p>INDEPENDENT PROJECTS</p><h2>Beyond the day job.</h2></div>
-        <div className="resume-role-list"><article className="resume-role"><div/><div><h3>Serverless feedback backend</h3><p style={{marginTop:"1rem"}}>Built and tested a Node.js feedback backend using Amazon API Gateway for routing, AWS Lambda for validation and CORS handling, and Amazon SES for email integration.</p>
+        <div className="resume-role-list"><article className="resume-role"><div/><div><h3><PreviewLink href="#feedback-architecture" title="Serverless feedback backend" tag="AWS · Node.js" summary="A serverless route for validating feedback and integrating email." diagram="API Gateway → Lambda → Amazon SES">Serverless feedback backend</PreviewLink></h3><p style={{marginTop:"1rem"}}>Built and tested a Node.js feedback backend using Amazon API Gateway for routing, AWS Lambda for validation and CORS handling, and Amazon SES for email integration.</p>
+          <p id="feedback-architecture" className="resume-project-detail"><strong>Architecture:</strong> API Gateway routes the request to the Node.js Lambda handler, which validates the payload and handles CORS. Amazon SES handles the email integration.</p>
           </div></article>
-          <article className="resume-role"><div/><div><h3>ArcGIS Enterprise installation and configuration</h3><p style={{marginTop:"1rem"}}>Built a virtual ArcGIS Enterprise lab by installing and configuring Portal for ArcGIS, ArcGIS Server, ArcGIS Data Store, and ArcGIS Web Adaptor. Federated ArcGIS Server with Portal and configured it as the hosting server.</p></div></article>
+          <article className="resume-role"><div/><div><h3><PreviewLink href="#enterprise-architecture" title="ArcGIS Enterprise installation and configuration" tag="Enterprise GIS · Virtual lab" summary="Federated Portal and ArcGIS Server and configured a hosting server." diagram="Web Adaptor → Portal ↔ ArcGIS Server ↔ Data Store">ArcGIS Enterprise installation and configuration</PreviewLink></h3><p style={{marginTop:"1rem"}}>Built a virtual ArcGIS Enterprise lab by installing and configuring Portal for ArcGIS, ArcGIS Server, ArcGIS Data Store, and ArcGIS Web Adaptor. Federated ArcGIS Server with Portal and configured it as the hosting server.</p><p id="enterprise-architecture" className="resume-project-detail"><strong>Architecture:</strong> ArcGIS Web Adaptor provides web access. Portal manages sharing and content, the federated ArcGIS Server acts as the hosting server, and ArcGIS Data Store supports hosted data.</p></div></article>
         </div>
       </section>
 
