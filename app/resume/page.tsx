@@ -1,3 +1,4 @@
+import HomeMark from "../home-mark";
 import EmailCopy from "../email-copy";
 import type { Metadata } from "next";
 import PreviewLink from "./preview-link";
@@ -75,7 +76,7 @@ export default function ResumePage() {
   return (
     <main className="resume-page">
       <nav className="library-nav resume-nav">
-        <a className="mark" href="/">YC<span>°</span></a>
+        <HomeMark/>
         <div><a href="/">Home</a><a href="/#work">Selected Work</a><a href="/workflows">Library</a><a href="/#about">About</a><a href="/resume" aria-current="page">Résumé</a><a href="/#contact">Contact</a></div>
       </nav>
 
@@ -104,7 +105,7 @@ export default function ResumePage() {
         <div className="resume-section-head"><p>EXPERIENCE</p><h2>Work in layers.</h2></div>
         <div className="resume-role-list">
           {roles.map((role, i) => <article className="resume-role" key={role.dates}>
-            <div><span>{String(i + 1).padStart(2, "0")}</span><time>{i === 0 && <span aria-hidden="true" style={{display:"inline-block",width:6,height:6,marginRight:7,verticalAlign:"middle",borderRadius:"50%",background:"#15803d"}}/>}{role.dates}</time></div>
+            <div><span>{String(i + 1).padStart(2, "0")}</span><time>{i === 0 && <span aria-hidden="true" className="resume-current-station"/>}{role.dates}</time></div>
             <div><h3>{role.title}</h3><p className="resume-company">{role.company}</p><ul>{role.points.map((point,j) => <li key={point}>{i===0&&j===1?<PreviewLink href="/case-studies/custom-web-gis/" title="Turning 133 layers into one navigable system" tag="Web GIS & configuration" summary="Organized related layers across aerial and street basemaps." image="/case-study/dcol/dcol-overview-sanitized.webp">{emphasize(point,"133 layers navigable in a public Web GIS viewer")}</PreviewLink>:i===0&&j===3?<PreviewLink href="/case-studies/municipal-web-gis-automation/" title="Automating Municipal Web GIS for Long-Term Maintainability" tag="Python · Municipal Web GIS" summary="Backed up configurations and reviewed changes before applying them." image="/work-library/municipal-automation.svg">{emphasize(point,"Python workflow that backs up the configurations of two live municipal web maps")}</PreviewLink>:i===0&&j===4?<PreviewLink href="/case-studies/utility-plan-index/" title="Finding utility plans by location" tag="GIS · Utility records" summary="Made 300+ scanned drawings discoverable from an infrastructure location." diagram="Field location → Sheet coverage → Plan drawing">{emphasize(point,"300+ scanned utility plan sheets")}</PreviewLink>:point}</li>)}</ul></div>
           </article>)}
         </div>

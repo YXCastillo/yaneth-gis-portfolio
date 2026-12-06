@@ -1,3 +1,4 @@
+import HomeMark from "../../home-mark";
 import type {Metadata} from "next";
 
 const footprintExcerpt = `import arcpy
@@ -23,7 +24,7 @@ export const metadata:Metadata={
 
 export default function UtilityPlanIndex(){
   return <main className="workflow-article">
-    <nav className="library-nav"><a className="mark" href="/">YC<span>°</span></a><div><a href="/workflows/">Work Library</a><a href="/resume/">Résumé</a></div></nav>
+    <nav className="library-nav"><HomeMark/><div><a href="/workflows/">Work Library</a><a href="/resume/">Résumé</a></div></nav>
     <div className="webgis-case">
       <header className="webgis-hero">
         <div><p>CASE STUDY 10 · UTILITY RECORDS</p><h1>Finding utility plans by location.</h1></div>

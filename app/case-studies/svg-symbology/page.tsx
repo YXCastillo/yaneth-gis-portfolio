@@ -1,3 +1,4 @@
+import HomeMark from "../../home-mark";
 import EmailCopy from "../../email-copy";
 import "./tutorial.css";
 import type {Metadata} from "next";
@@ -26,7 +27,7 @@ function HydrantSymbol({className=""}:{className?:string}){
 }
 
 export default function SvgSymbologyCaseStudy(){return <main className="svg-case">
-<nav className="library-nav"><a className="mark" href="/">YC<span>°</span></a><div><a href="/">Home</a><a href="/workflows">Work Library</a></div></nav>
+<nav className="library-nav"><HomeMark/><div><a href="/">Home</a><a href="/workflows">Work Library</a></div></nav>
 
 <header className="svg-case-hero">
   <div><p>CASE STUDY 08 · CREATIVE TECHNOLOGY</p><h1>Building custom SVG<br/>symbology for GIS.</h1><p>SVG · Vector geometry · ArcGIS · Cartographic design</p></div>

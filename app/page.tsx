@@ -1,4 +1,5 @@
 "use client";
+import HomeMark from "./home-mark";
 import EmailCopy from "./email-copy";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 const projects = [
@@ -32,15 +33,6 @@ function HeroReveal(){
   </div>
 }
 export default function Home(){
-  const [coords,setCoords]=useState("32.78° N, 96.80° W");
-  const locationRequested=useRef(false);
-  const locate=()=>{
-    if(locationRequested.current||!window.isSecureContext||!navigator.geolocation)return;
-    locationRequested.current=true;
-    navigator.geolocation.getCurrentPosition(({coords:{latitude,longitude}})=>{
-      setCoords(`${Math.abs(latitude).toFixed(2)}° ${latitude>=0?"N":"S"}, ${Math.abs(longitude).toFixed(2)}° ${longitude>=0?"E":"W"}`);
-    },()=>{}, {enableHighAccuracy:false,timeout:4500,maximumAge:600000});
-  };
   const careerRouteRef=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const route=careerRouteRef.current;
@@ -102,7 +94,7 @@ export default function Home(){
   useEffect(()=>{const timer=setInterval(()=>setSkillIndex(index=>(index+1)%gisSkills.length),1000);return()=>clearInterval(timer)},[]);
   const skillStyle=(index:number)=>{const half=(gisSkills.length-1)/2;const slot=(index-skillIndex+half+gisSkills.length)%gisSkills.length;const positionAngle=-90+slot*(180/(gisSkills.length-1));const centered=(slot-half)/half;const depth=Math.max(0,Math.cos(centered*Math.PI/2));const radians=positionAngle*Math.PI/180;return{"--roll-angle":`${positionAngle}deg`,"--roll-x":`${Math.cos(radians)*250}px`,"--roll-y":`${Math.sin(radians)*350}px`,"--roll-o":`${.08+depth*.92}`,"--roll-blur":`${(1-depth)*5}px`,"--roll-scale":`${.72+depth*.28}`} as CSSProperties};
   return <main>
-    <nav className="nav"><span className="yc-brand"><a className="mark" href="#top" aria-label="Home">YC<span aria-hidden="true">°</span></a><button type="button" className="yc-coords" onClick={locate} aria-label="Use my location to show approximate coordinates"><span role="status">{coords}</span></button></span><div><a href="/workflows">Work Library</a><a href="#about">About</a><a href="/resume">Résumé</a><a href="#contact">Contact</a></div></nav>
+    <nav className="nav"><HomeMark href="#top"/><div><a href="/workflows">Work Library</a><a href="#about">About</a><a href="/resume">Résumé</a><a href="#contact">Contact</a></div></nav>
     <section id="top" className="hero"><div className="grain"/><HeroReveal/><p className="eyebrow">GIS ANALYST · GISP · DALLAS, TEXAS</p><h1>Uncovering the narrative<br/>in spatial data.</h1><div className="hero-bottom"><p>I enjoy turning spatial questions, tangled records, and complex systems into tools people can understand and use.<span className="hero-love">I love my job.</span></p><a href="#work" className="round-link">Explore work <span>↓</span></a></div></section>
     <section className="intro terrain-intro" id="about" ref={introRef}><div className="skills-roll-stage" aria-label="GIS skills"><div className="skills-roll">{gisSkills.map((skill,i)=><span key={skill} className={i===skillIndex?"is-current":""} style={skillStyle(i)}>{skill}</span>)}</div><i className="skills-roll-marker"/></div><div><h2>Maps are not the finish line.</h2><p className="lede">A finished map is only as reliable as the architecture behind it. The real work happens upstream: untangling messy records, validating schemas, managing permissions, and building publishing workflows that hold up long after handoff.</p><p>I operate at the intersection of spatial research, systems configuration, and clear communication—translating complex datasets into dependable tools that make sense to both engineers and the public.</p></div></section>
     <section className="layers viewpoint-section" ref={layersRef}>

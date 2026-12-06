@@ -1,3 +1,4 @@
+import HomeMark from "../home-mark";
 import EmailCopy from "../email-copy";
 import {workflows, type Workflow} from "./workflow-data";
 import "./workflow-article.css";
@@ -5,7 +6,7 @@ import "./workflow-article.css";
 export default function WorkflowArticle({workflow}:{workflow:Workflow}){
   const next = workflows[workflows.indexOf(workflow) + 1];
   return <main className={`workflow-article workflow-tone-${workflow.tone}`}>
-    <nav className="library-nav"><a className="mark" href="/">YC<span>°</span></a><div><a href="/">Home</a><a href="/workflows">Work Library</a></div></nav>
+    <nav className="library-nav"><HomeMark/><div><a href="/">Home</a><a href="/workflows">Work Library</a></div></nav>
     <header className="workflow-hero"><div><p><a href="/workflows">Work Library</a> / Workflow {workflow.number} · {workflow.lens}</p><h1>{workflow.title}</h1><p className="workflow-question">{workflow.question}</p></div><div className="workflow-abstract" aria-hidden="true"><i/><i/><i/><b/><span/></div></header>
     <section className="workflow-intro"><p className="workflow-label">REPRESENTATIVE WORKFLOW</p><div><p className="workflow-deck">{workflow.intro}</p>{workflow.slug!=="site-feasibility"&&<p>{workflow.matters}</p>}</div></section>
     <section className="workflow-evidence"><div><p className="workflow-label">THE INFORMATION THAT MATTERS</p><h2>Layers become useful<br/>in relationship.</h2></div><ul role="list">{workflow.layers.map(layer=><li key={layer}>{layer}</li>)}</ul></section>

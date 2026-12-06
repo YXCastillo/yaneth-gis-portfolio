@@ -1,3 +1,4 @@
+import HomeMark from "../../home-mark";
 import EmailCopy from "../../email-copy";
 import type {Metadata} from "next";
 
@@ -14,7 +15,7 @@ const decisions=[
 ];
 
 export default function CustomWebGisCaseStudy(){return <main className="webgis-case">
-  <nav className="library-nav webgis-nav"><a className="mark" href="/">YC<span>°</span></a><div><a href="/">Home</a><a href="/workflows">Work Library</a><a href="/#contact">Contact</a></div></nav>
+  <nav className="library-nav webgis-nav"><HomeMark/><div><a href="/">Home</a><a href="/workflows">Work Library</a><a href="/#contact">Contact</a></div></nav>
 
   <header className="webgis-hero">
     <div><p>CASE STUDY 05 · CUSTOM WEB GIS</p><h1>Turning 133 layers into one navigable system.</h1></div>
