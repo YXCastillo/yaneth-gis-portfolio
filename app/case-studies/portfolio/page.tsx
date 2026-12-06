@@ -1,11 +1,11 @@
+import HomeMark from "../../home-mark";
 import EmailCopy from "../../email-copy";
 import type {Metadata} from "next";
 import DebugWheel from "./DebugWheel";
 export const metadata:Metadata={title:"Designing a Portfolio That Behaves Like a Map | Yaneth Castillo",description:"A creative-technology case study in React, TypeScript, CSS, SVG, interaction design, and AI-assisted development."};
 export default function PortfolioCaseStudy(){return <main className="portfolio-case">
 <nav className="library-nav">
-<a className="mark" href="/">YC<span>°</span>
-</a>
+<HomeMark/>
 <div>
 <a href="/">Home</a>
 <a href="/workflows">Work Library</a>

@@ -22,3 +22,5 @@
 .yc-brand:hover .mark span,.yc-brand:focus-within .mark span{transform:translateY(-.1em)}
 @media(hover:none){.yc-brand .yc-coords{opacity:1;pointer-events:auto}}
 @media(prefers-reduced-motion:reduce){.yc-brand .mark span{transition:none}}
+.resume-current-station{display:inline-block;width:8px;height:8px;margin-inline-end:9px;vertical-align:middle;border-radius:50%;background:#67a989;animation:career-station-pulse 2s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.resume-current-station{animation:none}}

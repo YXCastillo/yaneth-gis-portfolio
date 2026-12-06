@@ -1,3 +1,4 @@
+import HomeMark from "../../home-mark";
 import EmailCopy from "../../email-copy";
 import type {Metadata} from "next";
 
@@ -14,7 +15,7 @@ const decisions=[
 ];
 
 export default function MunicipalCartographyCaseStudy(){return <main className="webgis-case cartography-case">
-  <nav className="library-nav webgis-nav"><a className="mark" href="/">YC<span>°</span></a><div><a href="/">Home</a><a href="/workflows">Work Library</a><a href="/resume">Résumé</a><a href="/#contact">Contact</a></div></nav>
+  <nav className="library-nav webgis-nav"><HomeMark/><div><a href="/">Home</a><a href="/workflows">Work Library</a><a href="/resume">Résumé</a><a href="/#contact">Contact</a></div></nav>
 
   <section className="webgis-proof webgis-proof-hero cartography-proof cartography-landing">
     <img src="/case-study/municipal-cartography/portfolio-cover.webp" alt="A portfolio adaptation of a municipal exhibit pairing an editorial statement with layered jurisdictional areas, transportation, waterways, and imagery"/>
