@@ -1,0 +1,5 @@
+.workflow-hero p a{text-decoration:underline;text-underline-offset:.2em}
+.workflow-intro>div>p.workflow-deck:only-child{max-width:none;margin:0;font-size:clamp(30px,4vw,58px);line-height:1.1}
+.workflow-evidence ul{list-style:none;margin:0;padding:0}
+.workflow-evidence ul li{display:block}
+.workflow-next{flex-wrap:wrap}
