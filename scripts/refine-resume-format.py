@@ -1,6 +1,8 @@
 from pathlib import Path
 
 from docx import Document
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 from docx.shared import Pt
 
 path = Path(__file__).resolve().parents[1] / "public/resume/Yaneth-Castillo-GISP-Resume.docx"
@@ -15,7 +17,18 @@ for p in list(doc.paragraphs):
     p.paragraph_format.space_after = Pt(2)
     p.paragraph_format.line_spacing = 1
     if p.text in pillars:
-        p.paragraph_format.space_before = Pt(8)
+        props = p._p.get_or_add_pPr()
+        borders = props.find(qn("w:pBdr"))
+        if borders is None:
+            borders = OxmlElement("w:pBdr")
+            props.insert_element_before(borders, "w:shd", "w:tabs", "w:spacing", "w:ind")
+        top = borders.find(qn("w:top"))
+        if top is None:
+            top = OxmlElement("w:top")
+            borders.insert(0, top)
+        for key, value in {"val": "single", "sz": "4", "space": "2", "color": "B4C4C0"}.items():
+            top.set(qn(f"w:{key}"), value)
+        p.paragraph_format.space_before = Pt(5)
         p.paragraph_format.space_after = Pt(3)
         p.paragraph_format.keep_with_next = True
         for run in p.runs:
