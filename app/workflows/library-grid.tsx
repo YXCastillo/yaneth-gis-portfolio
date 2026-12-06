@@ -13,6 +13,8 @@ const previews:Record<string,string>={
   "/case-studies/svg-symbology":"/work-library/svg-symbology-rich.webp",
   "/case-studies/municipal-web-gis-automation":"/work-library/municipal-automation.svg",
   "site-feasibility":"/work-library/site-feasibility-rich.webp",
+  "corridor-impact":"/parcel-transportation.webp",
+  "ordinances-to-gis":"/parcel-municipality.webp",
   "public-facing-web-gis":"/work-library/public-web-gis-rich.webp",
   "/case-studies/custom-web-gis":"/case-study/dcol/dcol-overview-sanitized.png",
   "/case-studies/portfolio":"/case-study/debug-collage/hero-ripple.png",
