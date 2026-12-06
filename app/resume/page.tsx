@@ -64,6 +64,12 @@ function ScaleDivider() {
   </div>;
 }
 
+function emphasize(text: string, phrase: string) {
+  const index = text.indexOf(phrase);
+  if (index === -1) return text;
+  return <>{text.slice(0,index)}<span className="resume-preview-emphasis">{phrase}</span>{text.slice(index+phrase.length)}</>;
+}
+
 export default function ResumePage() {
   return (
     <main className="resume-page">
@@ -98,7 +104,7 @@ export default function ResumePage() {
         <div className="resume-role-list">
           {roles.map((role, i) => <article className="resume-role" key={role.dates}>
             <div><span>{String(i + 1).padStart(2, "0")}</span><time>{i === 0 && <span aria-hidden="true" style={{display:"inline-block",width:6,height:6,marginRight:7,verticalAlign:"middle",borderRadius:"50%",background:"#15803d"}}/>}{role.dates}</time></div>
-            <div><h3>{role.title}</h3><p className="resume-company">{role.company}</p><ul>{role.points.map((point,j) => <li key={point}>{i===0&&j===1?<PreviewLink href="/case-studies/custom-web-gis/" title="Turning 133 layers into one navigable system" tag="Web GIS & configuration" summary="Organized related layers across aerial and street basemaps." image="/case-study/dcol/dcol-overview-sanitized.webp">{point}</PreviewLink>:i===0&&j===3?<PreviewLink href="/case-studies/municipal-web-gis-automation/" title="Automating Municipal Web GIS for Long-Term Maintainability" tag="Python · Municipal Web GIS" summary="Backed up configurations and reviewed changes before applying them." image="/work-library/municipal-automation.svg">{point}</PreviewLink>:point}</li>)}</ul></div>
+            <div><h3>{role.title}</h3><p className="resume-company">{role.company}</p><ul>{role.points.map((point,j) => <li key={point}>{i===0&&j===1?<PreviewLink href="/case-studies/custom-web-gis/" title="Turning 133 layers into one navigable system" tag="Web GIS & configuration" summary="Organized related layers across aerial and street basemaps." image="/case-study/dcol/dcol-overview-sanitized.webp">{emphasize(point,"133 layers navigable in a public Web GIS viewer")}</PreviewLink>:i===0&&j===3?<PreviewLink href="/case-studies/municipal-web-gis-automation/" title="Automating Municipal Web GIS for Long-Term Maintainability" tag="Python · Municipal Web GIS" summary="Backed up configurations and reviewed changes before applying them." image="/work-library/municipal-automation.svg">{emphasize(point,"Python workflow that backs up the configurations of two live municipal web maps")}</PreviewLink>:point}</li>)}</ul></div>
           </article>)}
         </div>
       </section>

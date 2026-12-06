@@ -1,7 +1,10 @@
 .resume-page .resume-summary>div>p{margin-left:0}
-.resume-page .resume-preview-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.resume-page .resume-preview-link{text-decoration:none}
+.resume-page .resume-preview-emphasis{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.resume-preview-local::after{content:"";display:inline-block;width:.23em;height:.23em;margin-left:.18em;vertical-align:.12em;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg);opacity:0}
+.resume-preview-local:hover::after,.resume-preview-local:focus-visible::after{opacity:.65}
 .resume-page .resume-preview-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.resume-preview-card{position:fixed;z-index:100;width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:hidden;pointer-events:none;background:#fbf8f1;color:#1c2124;border:1px solid #c7c1b9;border-radius:4px;box-shadow:0 14px 32px #0003}
+.resume-preview-card{position:fixed;z-index:100;width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:hidden;pointer-events:none;background:#fbf8f1;color:#1c2124;border:1px solid #c7c1b9;border-radius:4px;box-shadow:0 16px 36px #0004,0 3px 8px #0002}
 .resume-preview-card img{display:block;width:100%;height:112px;object-fit:cover}
 .resume-preview-diagram{display:block;padding:18px 13px;background:#27403c;color:white;font:12px/1.5 monospace}
 .resume-preview-body{display:grid;gap:6px;padding:12px 14px;font:13px/1.4 system-ui,sans-serif}
