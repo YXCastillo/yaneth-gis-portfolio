@@ -1,0 +1,6 @@
+.library-grid .library-card:is([data-slug="site-feasibility"],[data-slug="ordinances-to-gis"],[data-slug="public-facing-web-gis"]) .library-card-shade {
+  background: linear-gradient(180deg, rgba(23,30,29,.16), rgba(23,30,29,.52) 36%, rgba(30,24,31,.95));
+}
+.library-grid .library-card:is([data-slug="site-feasibility"],[data-slug="ordinances-to-gis"],[data-slug="public-facing-web-gis"]) .library-card-copy {
+  text-shadow: 0 1px 3px rgba(14,13,17,.66);
+}
