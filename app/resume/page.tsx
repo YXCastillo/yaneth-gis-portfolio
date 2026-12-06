@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 const roles = [
   {
-    dates: "JAN 2024—PRESENT",
+    dates: "2024—PRESENT",
     title: "GIS Analyst",
     company: "LJA Engineering · Dallas, Texas",
     points: [
@@ -101,7 +101,7 @@ export default function ResumePage() {
         </div>
       </section>
 
-      <section className="resume-experience"><div className="resume-section-head"><p>INDEPENDENT SYSTEMS PROJECTS</p><h2>Beyond the day job.</h2></div><div className="resume-role-list"><article className="resume-role"><div><span>01</span></div><div><h3>Serverless web application integration</h3><ul><li>Built and tested a Node.js feedback backend using API Gateway for request routing, AWS Lambda for validation and CORS handling, and Amazon SES for email delivery integration. Final production delivery was not verified.</li></ul></div></article></div></section>
+      <section className="resume-experience"><div className="resume-section-head"><p>INDEPENDENT SYSTEMS PROJECTS</p><h2>Beyond the day job.</h2></div><div className="resume-role-list"><article className="resume-role"><div><span>01</span></div><div><h3>Serverless web application integration</h3><ul><li>Built and tested a Node.js feedback backend using API Gateway for request routing, AWS Lambda for validation and CORS handling, and Amazon SES for email delivery integration. </li></ul></div></article></div></section>
       <section className="resume-capabilities">
         <div><p>TECHNICAL CAPABILITIES</p><h2>The tools are part of the story.</h2></div>
         <div className="resume-capability-list">
