@@ -6,5 +6,5 @@
 .career-route .career-stage i{padding:6px 8px;text-align:center}
 .career-route .career-stage{min-width:0}
 @media(max-width:760px){
-  .career-route .career-stations i{left:15.5px;width:14px;height:14px}
+  .career-route .career-stations i{left:15.5px!important;width:14px;height:14px}
 }
