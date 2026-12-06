@@ -15,3 +15,10 @@
 @media(max-width:760px){
   .career-route .career-stations i{width:14px;height:14px}
 }
+.yc-brand{position:relative;display:inline-flex;align-items:baseline}
+.yc-brand .yc-coords{position:absolute;top:100%;left:0;z-index:1;margin:0;padding:.35rem .4rem;border:0;border-radius:.25rem;background:var(--cream,#fbf8f3);color:var(--plum,#5d314f);cursor:pointer;white-space:nowrap;font:11px/1.2 ui-monospace,monospace;opacity:0;pointer-events:none}
+.yc-brand:hover .yc-coords,.yc-brand:focus-within .yc-coords{opacity:1;pointer-events:auto}
+.yc-brand .mark span{display:inline-block;transition:transform .2s ease}
+.yc-brand:hover .mark span,.yc-brand:focus-within .mark span{transform:translateY(-.1em)}
+@media(hover:none){.yc-brand .yc-coords{opacity:1;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){.yc-brand .mark span{transition:none}}
