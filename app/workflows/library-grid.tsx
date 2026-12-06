@@ -7,7 +7,7 @@ const caseStudies=[
   {slug:"/case-studies/custom-web-gis",number:"05",lens:"Custom Web GIS",title:"Turning 133 layers into one navigable system",question:"How do you preserve a complex planning dataset while making it usable for a public audience?",tools:["JSON","Sanity","Layer architecture"],tone:"sand"},
   {slug:"/case-studies/municipal-cartography",number:"07",lens:"Municipal Cartography",title:"Making municipal complexity legible",question:"How do you hold overlapping jurisdictions, infrastructure, imagery, and local context in one readable exhibit?",tools:["ArcGIS Pro","Symbology","Visual hierarchy"],tone:"teal"}
 ];
-const creative=[{slug:"/case-studies/svg-symbology",number:"08",lens:"Creative Technology",title:"Building custom SVG symbology for GIS",question:"How do you design GIS symbols that stay legible at map scale?",tools:["SVG","ArcGIS","Vector Design"],tone:"plum"},{slug:"/case-studies/portfolio",number:"06",lens:"Creative Technology",title:"Designing a portfolio that behaves like a map",question:"How can a GIS portfolio demonstrate spatial thinking before a visitor reads a single project?",tools:["React","TypeScript","CSS + SVG"],tone:"ink"}];
+const creative=[{slug:"/case-studies/svg-symbology",number:"08",lens:"Creative Technology",title:"Building custom SVG symbology for GIS",question:"How do you design GIS symbols that stay legible at map scale?",tools:["SVG","ArcGIS","Vector design"],tone:"plum"},{slug:"/case-studies/portfolio",number:"06",lens:"Creative Technology",title:"Designing a portfolio that behaves like a map",question:"How can a portfolio show spatial thinking before you even open a project?",tools:["React","TypeScript","CSS + SVG"],tone:"ink"}];
 
 const previews:Record<string,string>={
   "/case-studies/svg-symbology":"/work-library/svg-symbology-rich.webp",
@@ -23,7 +23,7 @@ const previews:Record<string,string>={
 
 export default function LibraryGrid(){
   const [filter,setFilter]=useState("All");
-  const items=[...workflows.map(w=>({...w,href:`/workflows/${w.slug}`,category:"Workflows"})),...caseStudies.map(w=>({...w,href:w.slug,category:"Case Studies"})),...creative.map(w=>({...w,href:w.slug,category:"Creative Technology"}))];
+  const items=[...workflows.map(w=>({...w,href:`/workflows/${w.slug}`,category:"Workflows"})),...caseStudies.map(w=>({...w,href:w.slug,category:"Case Studies"})),...creative.map(w=>({...w,href:w.slug,category:"Creative Technology"}))].sort((a,b)=>Number(a.number)-Number(b.number));
   const visible=filter==="All"?items:items.filter(item=>item.category===filter);
   return <>
     <div className="library-filter" aria-label="Filter work library">{["All","Workflows","Case Studies","Creative Technology"].map(label=><button className={filter===label?"is-active":""} onClick={()=>setFilter(label)} key={label}>{label}<span>{label==="All"?items.length:items.filter(x=>x.category===label).length}</span></button>)}</div>
