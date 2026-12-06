@@ -7,3 +7,13 @@
 .utility-code{min-width:0;margin:0;align-self:start}
 .utility-code figcaption{margin-block-end:.75rem;font-size:.875rem}
 .utility-code pre{margin:0;overflow:auto;padding:1.25rem;border:1px solid #8ebdb7;border-radius:.5rem;background:#1b2524;color:#fffdf0;font-size:clamp(.78rem,1.2vw,.95rem);line-height:1.65}
+.utility-process > div{grid-template-columns:repeat(3,minmax(0,1fr))}
+.utility-lookup{background:var(--cream);color:var(--ink)}
+.utility-geometry{background:#27403c;color:var(--paper)}
+.utility-geometry .workflow-label{color:#b9d8d1}
+.utility-outcome{background:#a55e70;color:#fffaf6}
+.utility-outcome .workflow-label{color:inherit}
+.utility-outcome > div > h2{max-width:15ch}
+.utility-outcome > div > h2 + p{max-width:58ch;line-height:1.65}
+.utility-outcome aside{background:#fff1ef;color:#30252b}
+@media(max-width:900px){.utility-process > div{grid-template-columns:1fr}}
