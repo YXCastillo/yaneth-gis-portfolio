@@ -1,0 +1,40 @@
+.email-copy-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;gap:.4rem;max-width:100%;letter-spacing:normal;text-transform:none}
+.email-copy{display:inline-flex;align-items:center;gap:.6rem;max-width:100%;padding:.6rem .85rem;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.875rem;text-transform:none;cursor:pointer}
+.email-copy svg{flex:none}
+.email-copy:focus-visible,.email-copy-wrap input:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.email-copy-wrap small{font-size:.8rem;line-height:1.3;min-height:1.05rem}
+.email-copy-wrap input{max-width:100%;font:inherit}
+.municipal-auto .webgis-hero h1{font-size:clamp(2.7rem,6.7vw,7rem);overflow-wrap:anywhere}
+.municipal-auto .webgis-brief>*{min-width:0}
+.municipal-auto .webgis-brief pre{font-size:.875rem;overflow-wrap:anywhere}
+.municipal-auto .webgis-outcome h2 + p{margin-top:clamp(1.5rem,4vw,3.5rem);max-width:72ch;line-height:1.65}
+.automation-examples{padding:clamp(3rem,8vw,7rem) 6vw}
+.automation-examples h2{font:clamp(2.3rem,5vw,5rem)/1.05 Georgia,serif}
+.automation-examples article{margin-top:2rem;max-width:58rem}
+.automation-examples figure{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;margin:1rem 0}
+.automation-examples figure span{background:#264b47;color:#fffdf0;border-radius:8px;padding:.75rem 1rem}
+.automation-examples pre{background:#28242b;color:#fffdf0;padding:1rem;overflow:auto;font-size:.875rem}
+#contact .contact-drop{display:block;width:max-content;font-size:1.65rem;line-height:1.2;margin:.45rem 0}
+#contact-email{display:block;width:fit-content}
+.resume-nav>div{flex-wrap:wrap;row-gap:.6rem}
+.municipal-auto .webgis-flow li p,.municipal-auto .webgis-inherited article p{font-size:1rem;line-height:1.65}
+.municipal-auto .webgis-inherited article h3{margin-bottom:1rem}
+@media(min-width:761px){
+  .municipal-auto .webgis-flow li{grid-template-columns:2rem minmax(8rem,.75fr) minmax(0,1.35fr);gap:1rem}
+  .municipal-auto .webgis-inherited>div{grid-template-rows:auto auto 1fr}
+  .municipal-auto .webgis-inherited article{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:1rem}
+  .municipal-auto .webgis-inherited article h3,.municipal-auto .webgis-inherited article p{margin:0}
+}
+.municipal-auto .webgis-outcome h2~p,.automation-examples article>p{max-width:72ch;font-size:1rem;line-height:1.65}
+.municipal-auto .webgis-outcome p+p{margin-top:1rem}
+.case-contact-cta{display:grid;justify-items:start;gap:.7rem;margin-top:1.5rem}
+.case-contact-cta>a{color:inherit;text-decoration:underline;text-underline-offset:.25em}
+.case-contact-cta .case-contact-arrow{display:block;width:1.5rem;height:2rem;margin-inline-start:.65rem}
+.email-copy-wrap{align-items:center;vertical-align:top;gap:.55rem}
+.email-route-label{font-size:.875rem;line-height:1.4;text-transform:none;letter-spacing:.06em}
+.email-copy-wrap .email-route-arrow{display:block;width:2rem;height:clamp(4.5rem,8vw,7rem);flex:none;color:inherit}
+.email-copy-wrap .email-copy{white-space:nowrap}
+#work .highlight-art{position:absolute;inset:0;z-index:0;pointer-events:none}
+#work .highlight-art img{display:block;width:100%;height:100%;object-fit:cover}
+#work .highlight-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,19,27,.76),rgba(24,19,27,.48) 40%,transparent 80%)}
+#work .project-title{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}

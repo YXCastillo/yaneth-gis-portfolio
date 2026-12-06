@@ -1,0 +1,41 @@
+{
+  "summary": "Certified GIS Professional (GISP) with 4+ years in GIS analyst roles specializing in systems integration and CAD-to-GIS automation. I turn engineering drawings, survey data, and legacy records into GIS tools, integrated datasets, and web applications that project teams can use. My work spans ArcGIS platform administration, CAD-to-GIS automation, and the technical details that make a regulatory filing or public map hold up under review.",
+  "ljIntro": "Technical point of contact for engineering, planning, utility, and regulatory teams on GIS workflow design, data interoperability, and application delivery.",
+  "systems": [
+    "CAD-to-geodatabase automation. Built an ArcGIS Pro tool that converts utility DWG drawings into geodatabase feature datasets across three coordinate systems.",
+    "Enterprise geodatabase integration and ETL. Build versioned and non-versioned geodatabase datasets for engineering and municipal projects. Resolve source-to-target schema conflicts in municipal stormwater workflows, including field mappings, coded-value domains, and versioned editing constraints. Use FME Workbench to transform and validate spatial data.",
+    "Engineering tool migrations. Migrated specialized engineering tools to ArcGIS Pro and prepared test projects and validation instructions for engineering reviewers.",
+    "Public web GIS and release management. Designed and built a public web viewer, defining layer hierarchy, legends, and visibility rules for dozens of layers across street and aerial basemaps. Staged and validated a vector-tile update in a separate test service before production. Delivered two Experience Builder applications backed by web maps and hosted services.",
+    "ArcGIS platform administration. Configure groups, membership, user roles, and sharing in Portal and ArcGIS Online. Publish services, build web maps, and package content for transfer to client environments.",
+    "REST and platform integrations. Connect ArcGIS REST services to web maps and applications and troubleshoot Esri workflows that integrate with Snowflake and MyGov. Integrate Adobe applications with Power Automate using REST API scripts with access tokens and authorization codes to automate right-of-entry letter generation."
+  ],
+  "delivery": [
+    "Boundary reconstruction and regulatory GIS. Reconstruct parcel and service-area boundaries from historical deeds and legal descriptions, verify geometry against survey and reference data, and document discrepancies for counsel. Prepare exhibits and GIS boundaries for Texas Public Utility Commission filings.",
+    "Spatial reference diagnostics and terrain modeling. Resolve recurring CAD-to-survey alignment issues by evaluating datums, projections, units, and grid-to-ground scale. Align engineering drawings with survey control and generate TINs and DEMs at project-specified resolutions.",
+    "Annual county data maintenance. Refresh internal GIS datasets annually from county portals across the North Central Texas Council of Governments region and additional North and Central Texas counties. Reconcile field and schema changes to preserve compatibility with downstream workflows.",
+    "Comparative spatial analysis for grants and planning. Use spatial overlays to evaluate how service areas and proposed project boundaries align with census geographies, compare demographic estimates, and document margins of error and assumptions for grant and planning reviews.",
+    "Municipal street data automation. Automated street data preparation for an adopt-a-street program and validated the resulting network against the city’s prior map.",
+    "Map-based access to utility plans. Matched and georeferenced 300+ scanned utility plan sheets so field crews could find the relevant drawings by infrastructure location.",
+    "Scripted QA and delivery. Use Python and PowerShell to reconcile parcel exhibits, organize deliverable files, and flag discrepancies for review. Document repeatable workflows for handoff.",
+    "Technical guidance across disciplines. Diagnose GIS, CAD, and OpenRoads Designer interoperability issues and guide colleagues in selecting and applying tools for their specific workflows."
+  ],
+  "previous": [
+    "Implemented FME Workbench transformations for utility datasets, including target-schema mapping, spatial data validation, and database updates. Translated user requirements into conversion specifications, metadata, and workflow documentation.",
+    "Produced and published GIS datasets and web maps using LiDAR, terrain data, and spatial analysis. Prepared source data for model training and technical reporting.",
+    "Applied GPS and ArcGIS to landfill volumetric analysis and supported geoscience research on salt dissolution, subsidence, and seismic-reflection patterns."
+  ],
+  "capabilities": [
+    "Esri platforms. ArcGIS Pro, ArcGIS Enterprise, ArcGIS Online, Experience Builder, Survey123, Dashboards, StoryMaps, hosted feature services, vector tile styling, symbology, sharing and permissions, Arcade.",
+    "Data and engineering. FME Workbench, SQL, enterprise geodatabases, field and domain mapping, versioned and non-versioned workflows, MicroStation, OpenRoads Designer, CAD conversion, geographic and projected coordinate systems (GCS/PCS), datums, units, CAD grid-to-ground alignment, spatial analysis, cartography, LiDAR, TIN and DEM production, metadata, QA/QC.",
+    "Automation and web. Python, PowerShell, JSON, Sanity CMS, Azure Blob Storage, AWS Lambda, API Gateway, Amazon SES, Node.js, React, TypeScript, CSS, and SVG."
+  ],
+  "independent": "AWS feedback backend. Built and tested a Node.js feedback backend using API Gateway for routing, AWS Lambda for request validation and CORS handling, and Amazon SES for the email integration.",
+  "earlier": [
+    "City of Denton, Waste & Recycling. Customer Service Representative, 2018–2020. Resolved municipal customer requests and assisted with application and information system upgrade testing.",
+    "Smart Kids International School, Cambodia. English Teacher, 2019. Taught English as a second language in an international school setting.",
+    "Richland College. Department Assistant / Administrative Clerk, 2016–2019. Coordinated meetings, travel, and events, prepared recurring reports, and maintained departmental records.",
+    "Perot Museum of Nature and Science. Operations Coordinator, 2015–2016. Coordinated client services across departments and tracked project delivery.",
+    "Lorant MMS. Account Assistant to Vice President, 2014–2015.",
+    "World Express Cargo de Mexico. Bilingual Assistant, through 2015."
+  ]
+}

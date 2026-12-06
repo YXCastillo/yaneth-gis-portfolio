@@ -22,13 +22,13 @@ export default function CustomWebGisCaseStudy(){return <main className="webgis-c
   </header>
 
   <section className="webgis-proof webgis-proof-hero">
-    <img src="/case-study/dcol/dcol-overview-sanitized.webp" alt="An anonymized public Web GIS viewer displaying many planning and transportation layers"/>
+    <img src="/case-study/dcol/dcol-overview-sanitized.png" alt="An anonymized public Web GIS viewer displaying many planning and transportation layers"/>
     <p>Project details and geography have been anonymized for client privacy.</p>
   </section>
 
   <section className="webgis-brief">
     <div><p>THE PROBLEM</p><h2>The complexity was real.<br/>The interface still had to feel usable.</h2></div>
-    <div><p>The viewer brought together 133 planning, transportation, design, community, and environmental layers. The goal was not to hide that complexity. It was to give it a hierarchy: sensible groups, predictable toggles, useful legends, and two coherent map styles.</p></div>
+    <div><p>The viewer brought together 51 planning, transportation, design, community, and environmental layers. The goal was not to hide that complexity. It was to give it a hierarchy: sensible groups, predictable toggles, useful legends, and two coherent map styles.</p></div>
   </section>
 
   <section className="webgis-inherited">
@@ -62,8 +62,9 @@ export default function CustomWebGisCaseStudy(){return <main className="webgis-c
 
   <section className="webgis-mentorship"><p>MENTORED WORK · HONEST CREDIT</p><h2>Martin taught me the architecture.<br/>I applied it, adapted it, troubleshot it, and extended it.</h2><p>This was mentored work—not a solo invention. Martin Palacios gave me the technical framework and patient guidance that allowed me to begin understanding configuration-driven Web GIS. I used that framework to implement this 133-layer viewer, maintain its two map styles, and become more independent as I solved new nesting, visibility, legend, and project requirements.</p></section>
 
-  <section className="webgis-outcome"><p>THE OUTCOME</p><h2>One public viewer.<br/>Two map styles.<br/>One hundred thirty-three layers with a way through.</h2><p>The evidence is not that I typed every line from scratch. It is that I could enter an established system, understand enough of its structure to adapt it responsibly, diagnose what did not work, and extend it for a substantially more complex project.</p></section>
+  <section className="webgis-outcome"><p>THE OUTCOME</p><h2>One public viewer.<br/>Two map styles.<br/>Fifty-one layers with a way through.</h2><p>The evidence is not that I typed every line from scratch. It is that I could enter an established system, understand enough of its structure to adapt it responsibly, diagnose what did not work, and extend it for a substantially more complex project.</p></section>
 
   <nav className="workflow-next"><a href="/workflows">← Work Library</a><a href="/case-studies/portfolio">Next case study →</a></nav>
+  <nav className="workflow-next" aria-label="Related case study"><a href="/case-studies/municipal-web-gis-automation">Related case study: Municipal Web GIS automation</a></nav>
   <footer className="library-footer"><p>Have a spatial question<br/>worth following?</p><EmailCopy/><div><span>Yaneth Castillo, GISP</span><span>© 2026</span></div></footer>
 </main>}

@@ -8,22 +8,14 @@ export const metadata: Metadata = {
 
 const roles = [
   {
-    dates: "2024—PRESENT",
+    dates: "FEB 2024—PRESENT",
     title: "GIS Analyst",
     company: "LJA Engineering · Dallas, Texas",
     points: [
-      "Technical point of contact for engineering, planning, utility and regulatory teams on GIS workflow design, data interoperability and application delivery.",
-      "Built an ArcGIS Pro tool that converts utility DWG drawings into geodatabase feature datasets across three coordinate systems.",
-      "Migrated specialized engineering tools to ArcGIS Pro and prepared test projects and validation instructions for engineering reviewers.",
-      "Configure groups, membership, roles and sharing in Portal and ArcGIS Online; publish services and package content for client environments.",
-      "Connect ArcGIS REST services to applications and troubleshoot Esri workflows integrating with Snowflake and MyGov. Integrate Adobe applications with Power Automate using authenticated REST API scripts for right-of-entry letter generation.",
-      "Stage and validate vector-tile updates in test services before production; deliver Experience Builder applications backed by web maps and hosted services.",
-      "Resolve CAD-to-survey alignment issues by evaluating datums, projections, units and grid-to-ground scale; generate TINs and DEMs.",
-      "Deliver GIS solutions across transportation, utilities, land development, municipal planning, and regulatory projects, translating complex spatial requirements into reliable datasets, interactive applications, and client-facing deliverables.",
-      "Reconstruct and validate complex legal boundaries from survey documentation, including a 224.109-acre tract defined by 109 metes-and-bounds courses, identifying a 0.65-acre discrepancy in reference data.",
-      "Configure and enhance a public-facing Web GIS platform supporting 133 spatial layers, maintaining separate aerial and street-map configurations with structured layer hierarchies, interactive legends, and visibility controls.",
-      "Develop and maintain ArcGIS Online and Experience Builder applications, incorporating hosted feature services, vector tile layers, Arcade expressions, and access controls to support internal and public-facing workflows.",
-      "Integrate and troubleshoot municipal infrastructure datasets within enterprise GIS environments, resolving schema incompatibilities, field mapping requirements, coded-value domains, and versioned geodatabase constraints.",
+      "Reconstructed a 224.109-acre service-area tract from 109 metes-and-bounds courses, matched the boundary survey acreage, and identified an approximately 0.65-acre discrepancy in a reference dataset.",
+      "Made 133 layers navigable in a public Web GIS viewer by adapting its JSON configuration to group related layers and control legends and visibility across aerial and street basemaps.",
+      "Reduced manual reprojection and schema cleanup by building an ArcGIS Pro tool that converts utility DWG drawings into standardized geodatabase feature datasets across three coordinate systems.",
+      "Made updates to two live municipal web maps reviewable before they went live. Built a Python workflow that backs up the original configurations and applies only changes that match the reviewed preview.",
     ],
   },
   {
@@ -31,9 +23,8 @@ const roles = [
     title: "GIS Analyst",
     company: "Landpoint · Fort Worth, Texas",
     points: [
-      "Developed and improved processes for data collection, integration, quality control, and database updates across GIS production workflows.",
-      "Worked with GIS users to define needs, assess project requirements, develop conceptual designs, and plan application implementation.",
-      "Produced spatial analyses, geospatial data, cartographic deliverables, metadata, workflow documentation, and data-conversion specifications.",
+      "Built FME Workbench workflows that converted utility datasets to target schemas and checked geometry and attributes before loading the data.",
+      "Made utility data conversions repeatable for other analysts by turning stakeholder requirements into specifications and documenting the validation and handoff steps.",
     ],
   },
   {
@@ -41,8 +32,7 @@ const roles = [
     title: "GIS Analyst Intern",
     company: "Halff · Richardson, Texas",
     points: [
-      "Created geospatial data, static maps, and published web maps using spatial analysis, LiDAR, and terrain datasets.",
-      "Applied data-mining techniques to support machine-learning model training and assisted with data reporting, review, and technical documentation.",
+      "Turned LiDAR and terrain data into layers used in published web maps and prepared spatial datasets for machine-learning model training.",
     ],
   },
   {
@@ -50,35 +40,44 @@ const roles = [
     title: "Geosciences Intern",
     company: "Fort Hays State University · Hays, Kansas",
     points: [
-      "Used GPS and ArcGIS methods for landfill volumetric analysis and supported research into salt dissolution, subsidence, and seismic-reflection patterns.",
+      "Estimated landfill capacity from field GPS measurements using ArcGIS volumetric modeling. Also supported research on salt dissolution, subsidence, and seismic reflection.",
     ],
   },
 ];
 
 const capabilities = [
-  ["Web GIS & publishing", "ArcGIS Online, Experience Builder, Survey123, Dashboards, StoryMaps, hosted feature layers, vector tiles, Arcade, permissions and sharing"],
-  ["Spatial production", "ArcGIS Pro, geodatabases, spatial analysis, cartography, remote sensing, LiDAR and terrain, legal descriptions and metes-and-bounds"],
-  ["Systems integration", "ArcGIS REST API, FME Workbench, enterprise geodatabases, Snowflake and MyGov interoperability, Power Automate, Python and SQL"],
-  ["Configuration & data", "JSON configuration, Sanity, Azure Blob Storage, Python, SQL, FME, AutoCAD, data conversion, metadata and workflow documentation"],
-  ["Web development", "React, TypeScript, CSS and SVG; component-level editing, interaction prototyping, troubleshooting, and maintenance with AI-assisted development"],
+  ["Web GIS & Enterprise Publishing", "ArcGIS Online, ArcGIS Enterprise, Experience Builder, Dashboards, Survey123, StoryMaps, hosted feature layers, vector tiles, Arcade, role-based sharing and permissions"],
+  ["Spatial Analysis & Cartography", "ArcGIS Pro, enterprise geodatabases, legal descriptions and metes-and-bounds, LiDAR and terrain modeling, remote sensing, cartographic design"],
+  ["Automation, ETL & Configuration", "Python (ArcPy), FME Workbench, JSON configuration, SQL, AutoCAD (DWG/DXF), Azure Blob Storage, Sanity CMS, technical documentation"],
+  ["Frontend & Cloud Integration", "React, TypeScript, CSS, SVG, AWS Lambda, Amazon API Gateway, Amazon SES, component prototyping and UI architecture"],
 ];
+
+function ScaleDivider() {
+  return <div aria-hidden="true" style={{padding:"1rem 6vw"}}>
+    <svg width="100%" height="30" viewBox="0 0 400 30" preserveAspectRatio="xMinYMid meet" style={{display:"block",maxWidth:680}} fill="none" stroke="currentColor">
+      <rect x="1" y="18" width="40" height="5" fill="currentColor"/><rect x="41" y="18" width="40" height="5"/><rect x="81" y="18" width="40" height="5" fill="currentColor"/><rect x="121" y="18" width="40" height="5"/>
+      <path d="M1 14v9m40-7v7m40-9v9m40-7v7m40-9v9"/><path d="M161 20.5H400" opacity=".25"/>
+      <g fill="currentColor" stroke="none" fontFamily="monospace" fontSize="9"><text x="1" y="11">0</text><text x="78" y="11">1</text><text x="155" y="11">2 MI</text></g>
+    </svg>
+  </div>;
+}
 
 export default function ResumePage() {
   return (
     <main className="resume-page">
       <nav className="library-nav resume-nav">
         <a className="mark" href="/">YC<span>°</span></a>
-        <div><a href="/">Home</a><a href="/#work">Selected Work</a><a href="/workflows">Library</a></div>
+        <div><a href="/">Home</a><a href="/#work">Selected Work</a><a href="/workflows">Library</a><a href="/#about">About</a><a href="/resume" aria-current="page">Résumé</a><a href="/#contact">Contact</a></div>
       </nav>
 
       <header className="resume-hero">
         <p>RÉSUMÉ · YANETH CASTILLO, GISP</p>
         <h1>The chronology<br/>behind the work.</h1>
         <div className="resume-hero-bottom">
-          <p>Certified GIS Professional specializing in systems integration and CAD-to-GIS automation, with experience delivering dependable GIS tools, integrated datasets and web applications.</p>
+          <p>GIS Analyst turning complex spatial data, legal records, and configuration-driven Web GIS into reliable tools people actually use.</p>
           <div className="resume-downloads">
-            <a href="/resume/Yaneth-Castillo-GISP-Resume.pdf" download>Download PDF <span>↓</span></a>
-            <a href="/resume/Yaneth-Castillo-GISP-Resume.docx" download>Download DOCX <span>↓</span></a>
+            <a href="/resume/Yaneth-Castillo-GISP-Resume.pdf?v=enterprise-lab" download>Export PDF</a>
+            <a href="/resume/Yaneth-Castillo-GISP-Resume.docx?v=enterprise-lab" download>Export DOCX</a>
           </div>
         </div>
       </header>
@@ -86,26 +85,35 @@ export default function ResumePage() {
       <section className="resume-summary">
         <p>PROFILE</p>
         <div>
-          <h2>I make complicated spatial work understandable &amp; dependable.</h2>
-          <p>I turn engineering drawings, survey data and legacy records into GIS tools, integrated datasets and web applications that project teams can use. My work spans ArcGIS platform administration, CAD-to-GIS automation and the technical details that make a regulatory filing or public map hold up under review.</p>
+          <h2>I make complex spatial systems legible—and dependable.</h2>
+          <p>I started in geoscience and spatial production, then moved into legal-description research, cartographic design, and configuration-driven Web GIS. Today I focus on what keeps published maps reliable: automated workflows, schema validation, and documentation that helps the next person maintain the system.</p>
         </div>
       </section>
 
+      <ScaleDivider/>
       <section className="resume-experience">
         <div className="resume-section-head"><p>EXPERIENCE</p><h2>Work in layers.</h2></div>
         <div className="resume-role-list">
           {roles.map((role, i) => <article className="resume-role" key={role.dates}>
-            <div><span>{String(i + 1).padStart(2, "0")}</span><time>{role.dates}</time></div>
+            <div><span>{String(i + 1).padStart(2, "0")}</span><time>{i === 0 && <span aria-hidden="true" style={{display:"inline-block",width:6,height:6,marginRight:7,verticalAlign:"middle",borderRadius:"50%",background:"#15803d"}}/>}{role.dates}</time></div>
             <div><h3>{role.title}</h3><p className="resume-company">{role.company}</p><ul>{role.points.map(point => <li key={point}>{point}</li>)}</ul></div>
           </article>)}
         </div>
       </section>
 
-      <section className="resume-experience"><div className="resume-section-head"><p>INDEPENDENT SYSTEMS PROJECTS</p><h2>Beyond the day job.</h2></div><div className="resume-role-list"><article className="resume-role"><div><span>01</span></div><div><h3>Serverless web application integration</h3><ul><li>Built and tested a Node.js feedback backend using API Gateway for request routing, AWS Lambda for validation and CORS handling, and Amazon SES for email delivery integration. </li></ul></div></article></div></section>
+      <ScaleDivider/>
       <section className="resume-capabilities">
         <div><p>TECHNICAL CAPABILITIES</p><h2>The tools are part of the story.</h2></div>
         <div className="resume-capability-list">
           {capabilities.map(([title, body], i) => <article key={title}><span>{String(i + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{body}</p></article>)}
+        </div>
+      </section>
+
+      <section className="resume-experience">
+        <div className="resume-section-head"><p>INDEPENDENT PROJECTS</p><h2>Beyond the day job.</h2></div>
+        <div className="resume-role-list"><article className="resume-role"><div/><div><h3>Serverless feedback backend</h3><p style={{marginTop:"1rem"}}>Built and tested a Node.js feedback backend using Amazon API Gateway for routing, AWS Lambda for validation and CORS handling, and Amazon SES for email integration.</p>
+          </div></article>
+          <article className="resume-role"><div/><div><h3>ArcGIS Enterprise installation and configuration</h3><p style={{marginTop:"1rem"}}>Built a virtual ArcGIS Enterprise lab by installing and configuring Portal for ArcGIS, ArcGIS Server, ArcGIS Data Store, and ArcGIS Web Adaptor. Federated ArcGIS Server with Portal and configured it as the hosting server.</p></div></article>
         </div>
       </section>
 
@@ -118,9 +126,21 @@ export default function ResumePage() {
       </section>
 
       <footer className="library-footer resume-footer">
-        <p>Want the concise<br/>version?</p>
-        <a href="/resume/Yaneth-Castillo-GISP-Resume.pdf" download>Download the résumé ↗</a>
-        <div><span>Yaneth Castillo, GISP</span><EmailCopy/><span>© 2026</span></div>
+        <p>Save or share my résumé.</p>
+        <svg viewBox="0 0 32 104" aria-hidden="true" fill="none" stroke="currentColor" style={{display:"block",width:"2rem",height:"clamp(4.5rem,8vw,7rem)",margin:".75rem 0"}}>
+          <path d="M16 1v71" strokeWidth="2" strokeDasharray="5 5"/>
+          <path d="M16 73v26m-9-9 9 10 9-10" strokeWidth="2" strokeLinejoin="round"/>
+        </svg>
+        <a href="/resume/Yaneth-Castillo-GISP-Resume.pdf?v=enterprise-lab" download>Export PDF</a>
+        <a href="/resume/Yaneth-Castillo-GISP-Resume.docx?v=enterprise-lab" download>Export DOCX</a>
+        <div className="resume-footer-contact" style={{flexDirection:"column",alignItems:"flex-start",gap:".65rem"}}>
+          <h2 style={{fontSize:"1rem",margin:0,textTransform:"none"}}>Get in touch</h2>
+          <EmailCopy showRoute={false}/>
+          <span>Yaneth Castillo, GISP</span>
+          <span>© 2026</span>
+          <span style={{fontFamily:"monospace",fontSize:".8rem"}}>Dallas · 32.7767° N, 96.7970° W</span>
+          <span style={{fontFamily:"monospace",fontSize:".8rem",border:"1px solid currentColor",borderRadius:3,padding:"3px 6px"}}>Texas North Central · EPSG:2276 · NAD83</span>
+        </div>
       </footer>
     </main>
   );

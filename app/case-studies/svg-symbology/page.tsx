@@ -1,4 +1,5 @@
 import EmailCopy from "../../email-copy";
+import "./tutorial.css";
 import type {Metadata} from "next";
 
 export const metadata:Metadata={
