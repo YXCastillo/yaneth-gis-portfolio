@@ -1,3 +1,4 @@
+import EmailCopy from "../email-copy";
 import type {Workflow} from "./workflow-data";
 
 export default function WorkflowArticle({workflow}:{workflow:Workflow}){
@@ -11,6 +12,6 @@ export default function WorkflowArticle({workflow}:{workflow:Workflow}){
     <section className="workflow-related"><div><p className="workflow-label">OTHER APPLICATIONS</p><h2>The same pattern.<br/>Different questions.</h2></div><ul>{workflow.applications.map(x=><li key={x}>{x}<span>↗</span></li>)}</ul></section>
     <section className="workflow-tools"><p className="workflow-label">TOOLS + METHODS</p><div>{workflow.tools.map(tool=><span key={tool}>{tool}</span>)}</div><p className="anonymized-note">This page describes a representative production pattern. Client-specific details and identifying information are intentionally excluded.</p></section>
     <nav className="workflow-next"><a href="/workflows">← Work Library</a><a href="/#work">Selected work ↓</a></nav>
-    <footer className="library-footer"><p>Have a spatial question<br/>worth following?</p><a href="mailto:hello@yanethcastillo.com">Let’s map it out ↗</a><div><span>Yaneth Castillo, GISP</span><span>© 2026</span></div></footer>
+    <footer className="library-footer"><p>Have a spatial question<br/>worth following?</p><EmailCopy/><div><span>Yaneth Castillo, GISP</span><span>© 2026</span></div></footer>
   </main>
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./portfolio-interview.css";
 import BackToTop from "./back-to-top";
 
 export const metadata: Metadata = {
@@ -21,7 +22,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head><link rel="preload" as="image" href="/hero-gis-map-artwork-v1.webp" type="image/webp"/></head>
       <body className="antialiased">{children}<BackToTop/></body>
     </html>
   );
