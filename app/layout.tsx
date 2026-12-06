@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./portfolio-interview.css";
 import "./career-waypoints.css";
+import "./reading-spacing.css";
 import BackToTop from "./back-to-top";
 import ImageViewer from "./image-viewer";
 

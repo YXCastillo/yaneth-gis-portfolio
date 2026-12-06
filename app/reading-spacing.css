@@ -1,0 +1,9 @@
+/* Preserve larger section-specific spacing; supply a gap where none is set. */
+:where(main) :is(h1,h2,h3,h4) + :is(p,ul,ol,dl){margin-block-start:.75rem}
+:where(main) :is(h1,h2,h3,h4) + :is(div,section,figure):where([class*="grid"],[class*="tiles"],[class*="cards"]){margin-block-start:1.25rem}
+:where(main) p + :is(div,section):where([class*="grid"],[class*="tiles"],[class*="cards"]){margin-block-start:1.25rem}
+.workflow-evidence > div > h2 + p{margin-block-start:clamp(1rem,2vw,1.75rem)}
+.workflow-evidence > div > p + p{margin-block-start:1rem}
+.utility-code{min-width:0;margin:0;align-self:start}
+.utility-code figcaption{margin-block-end:.75rem;font-size:.875rem}
+.utility-code pre{margin:0;overflow:auto;padding:1.25rem;border:1px solid #8ebdb7;border-radius:.5rem;background:#1b2524;color:#fffdf0;font-size:clamp(.78rem,1.2vw,.95rem);line-height:1.65}
