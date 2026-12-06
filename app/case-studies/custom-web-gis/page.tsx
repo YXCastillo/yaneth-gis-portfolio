@@ -1,3 +1,4 @@
+import EmailCopy from "../../email-copy";
 import type {Metadata} from "next";
 
 export const metadata:Metadata={
@@ -64,5 +65,5 @@ export default function CustomWebGisCaseStudy(){return <main className="webgis-c
   <section className="webgis-outcome"><p>THE OUTCOME</p><h2>One public viewer.<br/>Two map styles.<br/>One hundred thirty-three layers with a way through.</h2><p>The evidence is not that I typed every line from scratch. It is that I could enter an established system, understand enough of its structure to adapt it responsibly, diagnose what did not work, and extend it for a substantially more complex project.</p></section>
 
   <nav className="workflow-next"><a href="/workflows">← Work Library</a><a href="/case-studies/portfolio">Next case study →</a></nav>
-  <footer className="library-footer"><p>Have a spatial question<br/>worth following?</p><a href="mailto:hello@yanethcastillo.com">Let’s map it out ↗</a><div><span>Yaneth Castillo, GISP</span><span>© 2026</span></div></footer>
+  <footer className="library-footer"><p>Have a spatial question<br/>worth following?</p><EmailCopy/><div><span>Yaneth Castillo, GISP</span><span>© 2026</span></div></footer>
 </main>}

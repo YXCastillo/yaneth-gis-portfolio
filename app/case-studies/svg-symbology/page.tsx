@@ -1,3 +1,4 @@
+import EmailCopy from "../../email-copy";
 import type {Metadata} from "next";
 
 export const metadata:Metadata={
@@ -97,5 +98,5 @@ export default function SvgSymbologyCaseStudy(){return <main className="svg-case
 <section className="svg-outcome"><p>THE LARGER LESSON</p><h2>Good GIS isn’t limited to the tools and symbols that ship with the software.</h2><p>Sometimes the clearest solution is to build the missing piece.</p></section>
 
 <nav className="workflow-next"><a href="/workflows">← Work Library</a><a href="/#work">Selected work ↓</a></nav>
-<footer className="library-footer"><p>Have a spatial question<br/>worth following?</p><a href="mailto:hello@yanethcastillo.com">Let’s map it out ↗</a><div><span>Yaneth Castillo, GISP</span><span>© 2026</span></div></footer>
+<footer className="library-footer"><p>Have a spatial question<br/>worth following?</p><EmailCopy/><div><span>Yaneth Castillo, GISP</span><span>© 2026</span></div></footer>
 </main>}
