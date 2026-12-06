@@ -1,3 +1,4 @@
+import EmailCopy from "../../email-copy";
 import type {Metadata} from "next";
 
 export const metadata:Metadata={
@@ -43,5 +44,5 @@ export default function MunicipalCartographyCaseStudy(){return <main className="
   <section className="webgis-outcome cartography-outcome"><p>WHAT THIS SHOWS</p><h2>Cartography is technical judgment made visible.</h2><p>The strongest map is not the one with the most information or the most dramatic styling. It is the one that understands what the reader needs to notice—and gives every other layer a purposeful supporting role.</p></section>
 
   <nav className="workflow-next"><a href="/workflows">← Work Library</a><a href="/case-studies/custom-web-gis">Next case study →</a></nav>
-  <footer className="library-footer"><p>Have a spatial question<br/>worth following?</p><a href="mailto:yxcastillo@gmail.com">Let’s map it out ↗</a><div><span>Yaneth Castillo, GISP</span><span>© 2026</span></div></footer>
+  <footer className="library-footer"><p>Have a spatial question<br/>worth following?</p><EmailCopy/><div><span>Yaneth Castillo, GISP</span><span>© 2026</span></div></footer>
 </main>}
