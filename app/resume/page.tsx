@@ -37,6 +37,7 @@ const roles = [
     company: "Halff · Richardson, Texas",
     points: [
       "Turned LiDAR and terrain data into layers used in published web maps and prepared spatial datasets for machine-learning model training.",
+      "Assisted a survey crew with field data collection during a two-week assignment, then used survey monuments and control points to check a terrain model on a later project.",
     ],
   },
   {
