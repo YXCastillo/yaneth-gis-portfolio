@@ -1,3 +1,4 @@
+import EmailCopy from "../../email-copy";
 import type {Metadata} from "next";
 import DebugWheel from "./DebugWheel";
 export const metadata:Metadata={title:"Designing a Portfolio That Behaves Like a Map | Yaneth Castillo",description:"A creative-technology case study in React, TypeScript, CSS, SVG, interaction design, and AI-assisted development."};
@@ -158,7 +159,7 @@ export default function PortfolioCaseStudy(){return <main className="portfolio-c
 </nav>
 <footer className="library-footer">
 <p>Have a spatial question<br/>worth following?</p>
-<a href="mailto:hello@yanethcastillo.com">Let’s map it out ↗</a>
+<EmailCopy/>
 <div>
 <span>Yaneth Castillo, GISP</span>
 <span>© 2026</span>
