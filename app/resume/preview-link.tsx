@@ -18,7 +18,7 @@ export default function PreviewLink({href,title,tag,summary,image,diagram,childr
       timer.current=null;
       const r=link.current?.getBoundingClientRect();
       if(!r)return;
-      const above=window.innerHeight-r.bottom<275&&r.top>window.innerHeight-r.bottom;
+      const above=(href.startsWith("#")&&r.top>=275)||(window.innerHeight-r.bottom<275&&r.top>window.innerHeight-r.bottom);
       setBox({left:Math.max(12,Math.min(r.left,window.innerWidth-312)),top:above?r.top-8:r.bottom+8,above});
     },135);
   };
@@ -34,7 +34,7 @@ export default function PreviewLink({href,title,tag,summary,image,diagram,childr
       window.removeEventListener("resize",close);
     };
   },[]);
-  return <><a ref={link} className="resume-preview-link" href={href} aria-describedby={box?id:undefined}
+  return <><a ref={link} className={href.startsWith("#")?"resume-preview-link resume-preview-local":"resume-preview-link"} href={href} aria-describedby={box?id:undefined}
     onPointerEnter={e=>{if(e.pointerType==="mouse"&&window.matchMedia("(hover: hover)").matches)show();}}
     onPointerLeave={close} onFocus={e=>{if(e.currentTarget.matches(":focus-visible"))show();}} onBlur={close}>{children}</a>
     {box&&createPortal(<span className="resume-preview-card" id={id} role="tooltip" style={{left:box.left,top:box.top,transform:box.above?"translateY(-100%)":undefined}}>{image?<img src={image} alt=""/>:<span className="resume-preview-diagram">{diagram}</span>}<span className="resume-preview-body"><small>{tag}</small><strong>{title}</strong><span>{summary}</span><small>{href.startsWith("#")?"View project details →":"View case study →"}</small></span></span>,document.body)}</>;
