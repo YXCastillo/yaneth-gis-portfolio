@@ -32,6 +32,42 @@ function HeroReveal(){
   </div>
 }
 export default function Home(){
+  const careerRouteRef=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const route=careerRouteRef.current;
+    const path=route?.querySelector<SVGPathElement>(".career-line-base path");
+    const stages=route?.querySelector<HTMLElement>(".career-stages");
+    if(!route||!path||!stages)return;
+    const cards=Array.from(route.querySelectorAll<HTMLElement>(".career-stage"));
+    const dots=Array.from(route.querySelectorAll<HTMLElement>(".career-stations i"));
+    const position=()=>{
+      const rect=route.getBoundingClientRect();
+      const matrix=path.getScreenCTM();
+      const mobile=window.matchMedia("(max-width:760px)").matches;
+      if(!mobile&&!matrix)return;
+      const length=mobile?0:path.getTotalLength();
+      const samples=matrix&&!mobile?Array.from({length:1201},(_,i)=>path.getPointAtLength(length*i/1200).matrixTransform(matrix)):[];
+      cards.forEach((card,i)=>{
+        // Layout offsets exclude the scroll-driven card entrance transform.
+        const left=rect.left+stages.offsetLeft+card.offsetLeft;
+        const right=left+card.offsetWidth;
+        const top=rect.top+stages.offsetTop+card.offsetTop;
+        let x=15.5,y=top-rect.top+12,best=Infinity;
+        for(const point of samples){
+          const dx=Math.max(left+10-point.x,0,point.x-(right-10));
+          const score=dx*dx+(point.y-(top-12))**2+(point.y>=top?100000:0);
+          if(score<best){best=score;x=point.x-rect.left;y=point.y-rect.top;}
+        }
+        dots[i].style.left=`${x}px`;
+        dots[i].style.top=`${y}px`;
+      });
+    };
+    const observer=new ResizeObserver(position);
+    observer.observe(route);
+    cards.forEach(card=>observer.observe(card));
+    position();
+    return ()=>observer.disconnect();
+  },[]);
   const layersRef=useRef<HTMLDivElement>(null); const perspectiveRef=useRef<HTMLDivElement>(null); const directionRef=useRef<HTMLElement>(null); const workRef=useRef<HTMLElement>(null); const introRef=useRef<HTMLElement>(null);
   const [skillIndex,setSkillIndex]=useState(0);
   const pointOfViewTitle="One site.\nMany perspectives.";
@@ -72,10 +108,10 @@ export default function Home(){
     </section>
     <section className="direction career-path" ref={directionRef} aria-labelledby="career-path-title">
       <div className="career-path-head"><p className="career-kicker">HOW MY WORK HAS EVOLVED</p><h2 id="career-path-title" className="career-ladder-title"><span>My career</span><span>didn’t start</span><span>with systems.</span></h2><div className="career-ladder-copy"><p>I first used GIS to study what was happening beneath and across the landscape:</p><p>from landfill volumes and subsidence,</p><p>to terrain, LiDAR, and spatial patterns.</p><p>I’ve always had a hard time stopping at &quot;good enough&quot; when something doesn’t quite add up—so each role pulled me further behind the finished map: into the data, the workflows, the publishing, and eventually the systems connecting it all.</p></div></div>
-      <div className="career-route" aria-label="Career progression from scientific analysis to GIS systems">
+      <div className="career-route" ref={careerRouteRef} aria-label="Career progression from scientific analysis to GIS systems">
         <svg className="career-line career-line-base" viewBox="0 0 1000 1880" preserveAspectRatio="none" aria-hidden="true"><path d="M500 20 C500 150 300 180 300 330 S710 460 710 650 S260 830 260 1020 S735 1190 735 1390 S500 1560 500 1840"/></svg>
         <div className="career-line-reveal" aria-hidden="true"><svg className="career-line" viewBox="0 0 1000 1880" preserveAspectRatio="none"><path className="career-line-progress" d="M500 20 C500 150 300 180 300 330 S710 460 710 650 S260 830 260 1020 S735 1190 735 1390 S500 1560 500 1840"/></svg></div>
-        <div className="career-stations" aria-hidden="true">{[[505,475],[485,835],[497.5,1201.25],[510.882,1745.331]].map(([x,y])=><i key={y} style={{left:`${x/10}%`,top:`${y/1880*100}%`}}/>)}</div>
+        <div className="career-stations" aria-hidden="true"><i/><i/><i/><i/></div>
         <div className="career-stages">
           <article className="career-stage stage-one"><span>01 · SCIENTIFIC FOUNDATIONS</span><h3>Geosciences, remote sensing &amp; spatial analysis</h3><p>I started with physical earth data: measuring volumes, mapping terrain with LiDAR, and checking whether the numbers matched what was happening on the ground.</p><div><i>GPS</i><i>LiDAR</i><i>Terrain</i><i>Analysis</i></div></article>
           <article className="career-stage stage-two"><span>02 · BUILDING DEPENDABLE GIS DATA</span><h3>Production, automation &amp; documentation</h3><p>I moved into GIS production, building geodatabases and automating data transformations. I wrote specifications and metadata so others could use the data without guessing how it was put together.</p><div><i>Geodatabases</i><i>Automation</i><i>Metadata</i><i>ETL</i></div></article>
