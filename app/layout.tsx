@@ -3,6 +3,7 @@ import "./globals.css";
 import "./portfolio-interview.css";
 import "./career-waypoints.css";
 import BackToTop from "./back-to-top";
+import ImageViewer from "./image-viewer";
 
 export const metadata: Metadata = {
   title: "Yaneth Castillo, GISP | GIS Portfolio",
@@ -23,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">{children}<BackToTop/></body>
+      <body className="antialiased">{children}<BackToTop/><ImageViewer/></body>
     </html>
   );
 }
