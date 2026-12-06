@@ -15,7 +15,7 @@ const roles = [
     title: "GIS Analyst",
     company: "LJA Engineering · Dallas, Texas",
     points: [
-      "Reconstructed a 224.109-acre service-area tract from 109 metes-and-bounds courses, matched the boundary survey acreage, and identified an approximately 0.65-acre discrepancy in a reference dataset.",
+      "Prepared boundary exhibits and GIS deliverables for Texas Public Utility Commission (PUC) service-area filings. Reconstructed boundaries from deeds and survey calls, resolved a traverse closure error, and reconciled acreage differences before resubmittal.",
       "Made 133 layers navigable in a public Web GIS viewer by adapting its JSON configuration to group related layers and control legends and visibility across aerial and street basemaps.",
       "Reduced manual reprojection and schema cleanup by building an ArcGIS Pro tool that converts utility DWG drawings into standardized geodatabase feature datasets across three coordinate systems.",
       "Built a Python workflow that backs up the configurations of two live municipal web maps and applies only updates that match the reviewed preview.",
@@ -133,7 +133,7 @@ export default function ResumePage() {
       <section className="resume-education">
         <p>EDUCATION &amp; CREDENTIALS</p>
         <div><h2>Bachelor of Science in Geosciences</h2><p>Minor in Geography · Fort Hays State University</p></div>
-        <div className="resume-gisp-card"><h2>GIS Professional (GISP)</h2><p>GIS Certification Institute · August 2026</p></div>
+        <div><h2>GIS Professional<br/> (GISP)</h2><p>GIS Certification Institute · August 2026</p></div>
         <div><h2>Leadership Studies Certificate</h2><p>Fort Hays State University</p></div>
         <aside><b>Languages</b><span>Spanish — fluent/bilingual</span><span>French — proficient</span></aside>
       </section>
